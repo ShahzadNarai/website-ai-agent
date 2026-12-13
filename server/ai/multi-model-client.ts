@@ -60,7 +60,7 @@ export async function agentChat(
 
   if (chain.length === 0) {
     throw new Error(
-      "No AI models configured. Set GROQ_API_KEYS (and optionally OPENAI_API_KEY or GEMINI_API_KEY)."
+      "No AI models configured. Set GROQ_API_KEYS, OPENAI_API_KEY or GEMINI_API_KEY (on Netlify, AI Gateway provides OpenAI and Gemini keys automatically)."
     )
   }
 

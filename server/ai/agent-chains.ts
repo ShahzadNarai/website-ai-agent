@@ -2,17 +2,21 @@ import type { AgentRole, ModelSlot, ProviderId } from "./types"
 
 const DEFAULT_GROQ_MODELS = [
   "llama-3.3-70b-versatile",
-  "llama-3.1-70b-versatile",
+  "openai/gpt-oss-120b",
   "llama-3.1-8b-instant",
-  "gemma2-9b-it",
 ]
 
-const DEFAULT_OPENAI_MODELS = ["gpt-4o-mini", "gpt-4o"]
-const DEFAULT_GEMINI_MODELS = ["gemini-2.0-flash", "gemini-1.5-flash"]
+// These models are available both directly and through Netlify AI Gateway.
+const DEFAULT_OPENAI_MODELS = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4o"]
+const DEFAULT_GEMINI_MODELS = ["gemini-3.5-flash", "gemini-flash-latest"]
 
 function parseList(envValue: string | undefined, fallback: string[]) {
   const parsed = envValue?.split(",").map((s) => s.trim()).filter(Boolean)
   return parsed && parsed.length > 0 ? parsed : fallback
+}
+
+function hasGroqKeys() {
+  return Boolean(process.env.GROQ_API_KEYS?.split(",").some((k) => k.trim()))
 }
 
 function groqModels() {
@@ -45,7 +49,8 @@ function slotsForProvider(
 
 /** Groq first, then OpenAI, then Gemini as fallbacks. */
 function buildChain(maxTokens: number, groqModelOverride?: string[]): ModelSlot[] {
-  const groq = groqModelOverride ?? groqModels()
+  // Skip Groq entirely when no keys are configured instead of failing every call.
+  const groq = hasGroqKeys() ? groqModelOverride ?? groqModels() : []
   const openai = openaiModels()
   const gemini = geminiModels()
 
@@ -70,7 +75,7 @@ function buildChain(maxTokens: number, groqModelOverride?: string[]): ModelSlot[
   return chain
 }
 
-const FAST_GROQ = ["llama-3.1-8b-instant", "gemma2-9b-it", "llama-3.3-70b-versatile"]
+const FAST_GROQ = ["llama-3.1-8b-instant", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"]
 
 const ROLE_DEFAULTS: Record<AgentRole, { maxTokens: number; groqModels?: string[] }> = {
   classifier: { maxTokens: 16, groqModels: FAST_GROQ },

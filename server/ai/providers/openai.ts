@@ -16,7 +16,9 @@ export async function openaiComplete(
   }
 
   try {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    // OPENAI_BASE_URL is set automatically by Netlify AI Gateway on deployed sites.
+    const baseUrl = (process.env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1").replace(/\/$/, "")
+    const res = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
