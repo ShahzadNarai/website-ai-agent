@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dexter Ai Project Report - Roman Urdu</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; direction: rtl; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; }
+        h1 { text-align: center; color: #1a1a2e; border-bottom: 3px solid #4a4e69; padding-bottom: 15px; }
+        h2 { color: #2d3748; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; }
+        h3 { color: #4a5568; }
+        p { text-align: justify; }
+        ul { padding-right: 20px; }
+        li { margin-bottom: 10px; }
+        .section { margin-bottom: 25px; }
+        .code { background: #f7fafc; padding: 2px 8px; border-radius: 4px; font-family: monospace; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #e2e8f0; padding: 12px; text-align: right; }
+        th { background: #edf2f7; }
+    </style>
+</head>
+<body>
+
+<h1>🤖 Dexter Ai Project Report</h1>
+<p style="text-align: center;">Roman Urdu Mein Project Ki Taqseem</p>
+
+<div class="section">
+    <h2>1. Project Kya Hai?</h2>
+    <p>
+        Ye project ek <strong>AI-powered website builder</strong> hai jo Next.js framework mein banaya gaya hai. 
+        Iska naam "Dexter" hai jo user se kuch sawalat karke unki website build kar deta hai. 
+        User ko bas apni website ka type (jaise ecommerce, blog, portfolio) batana hai, aur Dexter 
+        poore pages generate kar deta hai AI ki madad se.
+    </p>
+</div>
+
+<div class="section">
+    <h2>2. Project Ki Structure</h2>
+    <p>Ye project Next.js 16.2.4 aur React 19 par based hai. Project ki directory structure yeh hai:</p>
+    
+    <table>
+        <tr>
+            <th>Folder/File</th>
+            <th>Maqsad</th>
+        </tr>
+        <tr>
+            <td><code>app/</code></td>
+            <td>Next.js app router - saare pages aur API routes yahan hain</td>
+        </tr>
+        <tr>
+            <td><code>components/</code></td>
+            <td>React components - UI elements ke liye</td>
+        </tr>
+        <tr>
+            <td><code>lib/</code></td>
+            <td>Helper functions aur prompts</td>
+        </tr>
+        <tr>
+            <td><code>types/</code></td>
+            <td>TypeScript type definitions</td>
+        </tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>3. Kaise Kaam Karega?</h2>
+    
+    <h3>3.1 User Flow</h3>
+    <ul>
+        <li><strong>Step 1:</strong> User builder page kholega aur Dexter se greeting milegi</li>
+        <li><strong>Step 2:</strong> Dexter poochhega "Kaisi website chahiye?" - options: Ecommerce, Booking, Portfolio, Blog, etc.</li>
+        <li><strong>Step 3:</strong> User ne option select karne ke baad, Dexter aur sawalat porega (niche, style, theme)</li>
+        <li><strong>Step 4:</strong> Dexter AI se poochhega konsay pages chahiye</li>
+        <li><strong>Step 5:</strong> User ne pages confirm karne ke baad, har page ka HTML generate hoga</li>
+        <li><strong>Step 6:</strong> Live preview mein user apni website dekh sakta hai</li>
+    </ul>
+
+    <h3>3.2 API Routes</h3>
+    <ul>
+        <li><code>/api/builder-agent</code> - Ye route AI se baat karta hai, pages decide karta hai</li>
+        <li><code>/api/builder-preview</code> - Ye route har page ka HTML generate karta hai</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>4. Technology Stack</h2>
+    <table>
+        <tr>
+            <th>Technology</th>
+            <th>Version</th>
+            <th>Maqsad</th>
+        </tr>
+        <tr>
+            <td>Next.js</td>
+            <td>16.2.4</td>
+            <td>Framework</td>
+        </tr>
+        <tr>
+            <td>React</td>
+            <td>19.2.4</td>
+            <td>UI Library</td>
+        </tr>
+        <tr>
+            <td>TypeScript</td>
+            <td>5.x</td>
+            <td>Type Safety</td>
+        </tr>
+        <tr>
+            <td>Tailwind CSS</td>
+            <td>4</td>
+            <td>Styling</td>
+        </tr>
+        <tr>
+            <td>Groq SDK</td>
+            <td>1.1.2</td>
+            <td>AI API</td>
+        </tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>5. Main Components</h2>
+    
+    <h3>5.1 Builder Page (app/builder/page.tsx)</h3>
+    <p>
+        Ye main page hai jahan user interact karta hai. Isme state management hai aur saare 
+        user choices store hoti hain. Ye component AgentChat, HistoryPanel, aur LivePreview 
+        ko render karta hai.
+    </p>
+
+    <h3>5.2 AgentChat (components/builder/AgentChat.tsx)</h3>
+    <p>
+        Ye component chat interface dikhata hai. Agent ke messages aur user ke messages 
+        alag alag styles mein dikhte hain. Isme option buttons bhi hote hain jo user 
+        select kar sakta hai.
+    </p>
+
+    <h3>5.3 LivePreview (components/builder/LivePreview.tsx)</h3>
+    <p>
+        Ye component generated HTML pages dikhata hai. User tabs click karke different 
+        pages dekh sakta hai. Har page ka HTML iframe mein load hota hai.
+    </p>
+
+    <h3>5.4 HistoryPanel (components/builder/HistoryPanel.tsx)</h3>
+    <p>
+        Ye component user ki choices ka history dikhata hai. User apni previous decisions 
+        edit bhi kar sakta hai.
+    </p>
+</div>
+
+<div class="section">
+    <h2>6. AI Integration</h2>
+    <p>
+        Project Groq API use karta hai AI responses ke liye. Groq ek fast AI inference 
+        platform hai jo Llama models use karta hai. API keys environment variable 
+        <code>GROQ_API_KEYS</code> se load hoti hain.
+    </p>
+    <p>
+        AI ke through do cheezein hoti hain:
+    </p>
+    <ul>
+        <li><strong>Page Suggestions:</strong> Konsay pages chahiye ye AI decide karta hai</li>
+        <li><strong>HTML Generation:</strong> Har page ka complete HTML AI generate karta hai</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>7. Prompts System</h2>
+    <p>
+        <code>lib/agent-prompts.ts</code> file mein saare prompts defined hain. 
+        Isme website types, themes, aur adaptive questions hain jo user ki needs 
+        ke hisab se change hote hain.
+    </p>
+    <ul>
+        <li><code>WEBSITE_TYPES</code> - 8 different website types</li>
+        <li><code>THEMES</code> - Dark, Light, Minimal themes</li>
+        <li><code>ADAPTIVE_QUESTIONS</code> - Har website type ke liye unique questions</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>8. Running the Project</h2>
+    <p>Project run karne ke liye:</p>
+    <ul>
+        <li>Sabse pehle <code>npm install</code> chalayen</li>
+        <li>Phir <code>GROQ_API_KEYS</code> environment variable set karein</li>
+        <li><code>npm run dev</code> chalayen</li>
+        <li>Browser mein <code>http://localhost:3000/builder</code> open karein</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>9. Conclusion</h2>
+    <p>
+        Ye project ek powerful AI website builder hai jo user ki needs ke hisab se 
+        customize hoti hai. Roman Urdu mein, ye project "Dexter" naam ke AI agent 
+        ki madad se user se sawalat karke unki khud ki website build kar deta hai 
+        bina kisi coding ke. Live preview feature user ko real-time dekhne ki facility 
+        deta hai ke unki website kaisi dikhegi.
+    </p>
+    <p style="text-align: center; margin-top: 40px;">
+        <em>Report Roman Urdu mein likhi gayi hai. PDF mein convert karne ke liye 
+        browser se Print > Save as PDF karein.</em>
+    </p>
+</div>
+
+</body>
+</html>

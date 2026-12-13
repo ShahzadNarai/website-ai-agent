@@ -1,0 +1,69 @@
+import type { ChatMessage } from "../types"
+import { ProviderError } from "../provider-errors"
+
+export function hasGeminiKey() {
+  return Boolean(process.env.GEMINI_API_KEY?.trim())
+}
+
+function toGeminiContents(messages: ChatMessage[]) {
+  const systemParts = messages
+    .filter((m) => m.role === "system")
+    .map((m) => m.content)
+    .join("\n\n")
+
+  const contents = messages
+    .filter((m) => m.role !== "system")
+    .map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }))
+
+  return { systemParts, contents }
+}
+
+export async function geminiComplete(
+  model: string,
+  messages: ChatMessage[],
+  maxTokens: number
+): Promise<string> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim()
+  if (!apiKey) {
+    throw new ProviderError("GEMINI_API_KEY not set")
+  }
+
+  const { systemParts, contents } = toGeminiContents(messages)
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: systemParts ? { parts: [{ text: systemParts }] } : undefined,
+        contents,
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: maxTokens,
+        },
+      }),
+    })
+
+    if (!res.ok) {
+      const body = await res.text()
+      throw new ProviderError(`Gemini ${res.status}: ${body.slice(0, 200)}`, {
+        status: res.status,
+      })
+    }
+
+    const data = await res.json()
+    const content = data.candidates?.[0]?.content?.parts?.[0]?.text
+
+    if (!content) {
+      throw new ProviderError("Empty response from Gemini")
+    }
+
+    return content as string
+  } catch (error) {
+    throw ProviderError.fromUnknown(error, "Gemini request failed")
+  }
+}

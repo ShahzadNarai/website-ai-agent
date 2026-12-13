@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "My Layout",
+  "description": "",
+  "savedAt": "2026-05-03T14:07:33.788Z",
+  "settings": {
+    "complexityLevel": 1,
+    "clusterGroupBy": "connectivity",
+    "layoutMode": "dynamic",
+    "gitMode": true,
+    "languageMode": false,
+    "folderMode": true,
+    "classMode": false
+  },
+  "nodePositions": {}
+}

@@ -1,0 +1,1 @@
+require('fs').writeFileSync('app/api/builder-preview/route.ts', require('fs').readFileSync('fix-content.txt', 'utf8'), 'utf8'); console.log('done');
