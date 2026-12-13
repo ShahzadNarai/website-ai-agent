@@ -12,7 +12,7 @@ export function getGroqKeyCount() {
 
 export function logGroqKeyStatus() {
   if (GROQ_API_KEYS.length === 0) {
-    console.error("[Dexter] No GROQ_API_KEYS found in .env")
+    console.warn("[Dexter] No GROQ_API_KEYS set — skipping Groq and using OpenAI/Gemini")
   } else {
     console.log(`[Dexter] Loaded ${GROQ_API_KEYS.length} Groq API key(s)`)
   }

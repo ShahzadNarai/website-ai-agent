@@ -157,7 +157,7 @@ export default function useBuilderState() {
           page.name === pageName ? { ...page, isGenerating: false } : page
         ),
       }))
-      addAgentMessage(`Could not generate the ${pageName} page — Groq API may be rate limited. You can retry in a moment.`)
+      addAgentMessage(`Could not generate the ${pageName} page — the AI provider may be rate limited. You can retry in a moment.`)
     }
   }
 

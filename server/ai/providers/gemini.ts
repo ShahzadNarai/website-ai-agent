@@ -32,18 +32,23 @@ export async function geminiComplete(
   }
 
   const { systemParts, contents } = toGeminiContents(messages)
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`
+  // GOOGLE_GEMINI_BASE_URL is set automatically by Netlify AI Gateway on deployed sites.
+  const baseUrl = (
+    process.env.GOOGLE_GEMINI_BASE_URL?.trim() || "https://generativelanguage.googleapis.com"
+  ).replace(/\/$/, "")
+  const url = `${baseUrl}/v1beta/models/${model}:generateContent`
 
   try {
     const res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         systemInstruction: systemParts ? { parts: [{ text: systemParts }] } : undefined,
         contents,
         generationConfig: {
           temperature: 0.7,
-          maxOutputTokens: maxTokens,
+          // Newer Gemini models spend part of the budget on reasoning; keep room for the answer.
+          maxOutputTokens: Math.max(maxTokens, 1024),
         },
       }),
     })
@@ -56,7 +61,12 @@ export async function geminiComplete(
     }
 
     const data = await res.json()
-    const content = data.candidates?.[0]?.content?.parts?.[0]?.text
+    const parts: Array<{ text?: string; thought?: boolean }> =
+      data.candidates?.[0]?.content?.parts ?? []
+    const content = parts
+      .filter((p) => !p.thought && typeof p.text === "string")
+      .map((p) => p.text)
+      .join("")
 
     if (!content) {
       throw new ProviderError("Empty response from Gemini")
